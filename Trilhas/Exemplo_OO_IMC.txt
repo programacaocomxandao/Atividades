@@ -1,0 +1,81 @@
+using System;
+
+namespace CalculoIMC
+{
+    // Classe Pessoa
+    public class Pessoa
+    {
+        // Atributos privados
+        private string nome;
+        private double peso;
+        private double altura;
+
+        // Propriedades públicas para acessar os atributos
+        public string P_Nome
+        {
+            get { return nome; }
+            set { nome = value; }
+        }
+
+        public double P_Peso
+        {
+            get { return peso; }
+            set { peso=value;}
+        }
+
+        public double P_Altura
+        {
+            get { return altura; }
+            set {altura=value;}
+        }
+
+        // Método para calcular o IMC
+        public double CalcularIMC()
+        {
+            return peso / (altura * altura);
+        }
+
+        // Método para classificar o IMC
+        public string ClassificarIMC()
+        {
+            double imc = CalcularIMC();
+
+            if (imc < 18.5)
+                return "Abaixo do peso";
+            else if (imc < 25)
+                return "Peso normal";
+            else if (imc < 30)
+                return "Sobrepeso";
+            else if (imc < 35)
+                return "Obesidade grau I";
+            else if (imc < 40)
+                return "Obesidade grau II";
+            else
+                return "Obesidade grau III";
+        }
+    }
+
+    // Programa principal
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Pessoa p = new Pessoa();
+
+            Console.Write("Digite o nome: ");
+            p.P_Nome = Console.ReadLine();
+
+            Console.Write("Digite o peso (kg): ");
+            p.P_Peso = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Digite a altura (m): ");
+            p.P_Altura = Convert.ToDouble(Console.ReadLine());
+
+            double imc = p.CalcularIMC();
+            string classificacao = p.ClassificarIMC();
+
+            Console.WriteLine(p.P_Nome+" seu IMC é "+imc +"-"+ classificacao);
+            Console.ReadKey();
+        }
+    }
+}

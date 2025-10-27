@@ -1,0 +1,87 @@
+using System;
+
+namespace CalculoIPVA
+{
+	// Classe que representa um Veículo
+	public class Veiculo
+	{
+		// Atributos privados
+		private string modelo;
+		private string marca;
+		private int ano;
+		private double valorveiculo;
+
+		// Propriedades para acessar os atributos privados
+		public string P_modelo
+		{
+			get { return modelo; }
+			set	{ modelo = value;}
+		}
+
+		public string P_marca
+		{
+			get { return marca; }
+			set { marca = value; }
+		}
+
+		public int P_ano
+		{
+			get { return ano; }
+			set	{ ano=value;}
+		}
+
+		public double P_valorveiculo
+		{
+			get { return valorveiculo; }
+			set { valorveiculo = value;	}
+		}
+
+		// Método para calcular o IPVA (4% do valor do veículo)
+		public double CalcularIPVA()
+		{
+			return valorveiculo * 0.04;
+		}
+
+		// Método para exibir as informações do veículo
+		public void ExibirInformacoes()
+		{
+			
+			Console.WriteLine("Modelo:"+modelo);
+			Console.WriteLine("Marca:"+marca);
+			Console.WriteLine("Ano:"+ano);
+			Console.WriteLine("Valor do Veículo: R$"+valorveiculo);
+		}
+	}
+
+	// Classe principal com o método Main
+	class Program
+	{
+		static void Main(string[] args)
+		{
+			// Criando um novo veículo
+			Veiculo v1 = new Veiculo();
+			
+			// Ler dados
+			Console.Write("Digite marca:");
+			v1.P_marca=Console.ReadLine();
+			
+			Console.Write("Digite modelo:");
+			v1.P_modelo=Console.ReadLine();
+			
+			Console.Write("Digite ano:");
+			v1.P_ano=int.Parse(Console.ReadLine());
+			
+			Console.Write("Digite valor:");
+			v1.P_valorveiculo=double.Parse(Console.ReadLine());
+			// Exibindo as informações do veículo
+			v1.ExibirInformacoes();
+
+			// Calculando o IPVA
+			double ipva = v1.CalcularIPVA();
+			Console.WriteLine("Valor do IPVA: R$"+ipva);
+
+			// Fim do programa
+			Console.ReadKey();
+		}
+	}
+}
